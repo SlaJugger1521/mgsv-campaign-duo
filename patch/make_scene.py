@@ -1,4 +1,4 @@
-"""Build a cumulative 0.2.0 -> 0.2.2-test Lua change set for Campaign Duo Launcher."""
+"""Build a cumulative 0.2.0 -> 0.2.3-test Lua change set for Campaign Duo Launcher."""
 import base64, json, difflib, hashlib, shutil
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -29,8 +29,40 @@ def main(s):
         s=once(s,k,k+reset)
     s=once(s,'\tmvars.duoGuns,','\tmvars.duoSceneCounts,mvars.duoSceneError=nil,nil\n\tmvars.duoGuns,')
     s=once(s,'local duoInfo =','local duoDemoCategory = Fox.StrCode32("Demo")\nlocal duoInfo =')
+    k='function e.SetMessageFunction(e)'
+    s=once(s,k,k+'\n\tif mvars then\n\t\tmvars.duoSceneBlocks=e.demo and e.demo.demoBlockList\n\t\tmvars.duoSceneBoss=e.sequence and e.sequence.DuoBeginBossDemo\n\tend')
     s=once(s,'\tlocal checkFulton =','\tif e==duoDemoCategory then pcall(TppMission.DuoSceneEvent,i,a) end\n\tlocal checkFulton =')
     return s
+def honeybee(s):
+    # Share the local guarded entrance, including its 3-second timer and normal
+    # sequence callbacks. Do not select a mission stage from a network string.
+    prefix='\t\t\t\t\tmsg = "Enter", sender = "trap_start_boss",\n\t\t\t\t\tfunc = '
+    start=s.index(prefix)+len(prefix)
+    stop=s.index('\n\t\t\t\t},',start)
+    original=s[start:stop]
+    assert original.startswith('function()') and original.endswith('\n\t\t\t\t\tend')
+    assert 'if this.CheckGetHoneyBee() then' in original
+    guarded=original.replace('function()', 'rememberBossEntrance(function()\n\t\t\t\t\t\tif GkEventTimerManager.IsTimerActive("Timer_beforeDemo") then return end',1)
+    s=s[:start]+guarded+')'+s[stop:]
+    finish='msg = "Finish", sender = "Timer_beforeDemo",\n\t\t\t\t\tfunc = function()'
+    s=once(s,finish,finish+'\n\t\t\t\t\t\tmvars.duoSceneMask=nil')
+    anchor='sequences.Seq_Game_MainGame = {'
+    return once(s,anchor,'''local enterBoss
+local function rememberBossEntrance(fn)
+    enterBoss=fn
+    return fn
+end
+function this.DuoBeginBossDemo()
+    if not enterBoss or TppSequence.GetCurrentSequenceName()~="Seq_Game_MainGame" then return end
+    if GkEventTimerManager.IsTimerActive("Timer_beforeDemo") then return true end
+    if this.CheckGetHoneyBee() then
+        mvars.duoSceneMask=Dynamite.GetRealTime()+5
+        enterBoss()
+        return true
+    end
+end
+
+'''+anchor)
 def mission(s):
     s=once(s,'\te.DynamiteLobbyUpdate()\n','\te.DynamiteLobbyUpdate()\n\te.DuoSceneTick()\n')
     s=once(s,'function e.DynamiteExfilUpdate()',norm(here/'scene.lua').decode().rstrip()+'\nfunction e.DynamiteExfilUpdate()')
@@ -47,7 +79,7 @@ for rec in delta:
     else:rel=Path(Path(name).parent.name+'_area_fpkd')/name.lstrip('/')
     data=norm(baseline/rel)
     latest=edit(data,rec)
-    func={'TppMain.lua':main,'TppMission.lua':mission}.get(rel.name)
+    func={'TppMain.lua':main,'TppMission.lua':mission,'s10040_sequence.lua':honeybee}.get(rel.name)
     if func:
         new=func(latest.decode()).encode()
         before=data.splitlines(True);after=new.splitlines(True)
@@ -59,7 +91,7 @@ for rec in delta:
         latest=edit(data,rec)
         changed+=1
     (dest/rel).write_bytes(latest)
-assert changed==2 and len(delta)==43
+assert changed==3 and len(delta)==43
 result=here/'edits.json'
 result.write_bytes(json.dumps(delta,indent=2).encode('ascii'))
-print('0.2.2-test',result.stat().st_size,sha(result.read_bytes()))
+print('0.2.3-test',result.stat().st_size,sha(result.read_bytes()))

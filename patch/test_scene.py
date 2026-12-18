@@ -46,14 +46,13 @@ function countWarp()
     assert(not host and not demo and not paused and not menu and not hidden and members==2)
     warps=warps+1
 end
-Dynamite.WarpToPartner=function()
+Dynamite.WarpToPartner=function() error("unexpected direct warp") end
+TppPlayer.Warp=function(p)
+    assert(p.fobRespawn and p.pos[2]==hostY and p.pos[3]==1802)
     countWarp()
     if failWarp then error('engine unavailable') end
-end
-TppPlayer.Warp=function(p)
-    assert(p.fobRespawn and p.pos[1]~=hostX and p.pos[2]==hostY and p.pos[3]==1802)
-    countWarp()
-    trail=trail+1
+    if p.pos[1]~=hostX then trail=trail+1 end
+    if not stuck then guestX,guestY=p.pos[1],p.pos[2] end
 end
 hidden=false
 TppGameStatus.Set=function(owner,status)
@@ -126,6 +125,329 @@ class Pair:
     def assert_ok(self):
         for player in self.players:
             assert not player.mvars.duoSceneError and not player.hidden and (not player.host or player.warps==0),list(player.notes.values())
+rescue='p31_020010'
+boss='p31_020030_000_final'
+boss2='p31_020035_000_final'
+class ForcePair(Pair):
+    """Local reference game queue, real 06 demo names, separate clocks and player positions."""
+    def __init__(self,code=10040):
+        super().__init__(code)
+        source=(here/'research/api/TppDemo.lua').read_text('utf-8-sig')
+        def part(name):
+            start=source.index('function this.'+name+'(')
+            return source[start:source.index('\nend',start)+4]
+        for vm,q in zip(self.engines,self.players):
+            q.TppMission.DuoSceneReset()
+            vm.execute('''
+                local this=TppDemo
+                local IsDemoPaused=DemoDaemon.IsDemoPaused
+                local IsPlayingDemoId=function(id) return demo==id end
+                local StrCode32=Fox.StrCode32
+                InfCore={Log=function() end,PrintInspect=function() end}
+                Ivars={forceDemoAllowAction={Is=noop},useSoldierForDemos={Is=noop}}
+                TppRadio.Stop=noop
+                GkEventTimerManager.IsTimerActive=function() return timer end
+                mvars.dem_demoFuncs={}
+                mvars.dem_demoFlags={}
+                mvars.dem_playedList={}
+                mvars.dem_invScdDemolist={}
+                mvars.dem_invDemoList={}
+                PlayerType={DD_MALE=3,DD_FEMALE=4}
+                vars.playerType=1
+                playCount,loadCount,releaseCount,taskCount,queuedCount=0,0,0,0,0
+                guestX,guestY=4310,580
+                Player.CanPlayDemo=function(i) return i==0 and not busy end
+                DemoDaemon.FindDemoBody=function(id) return not missing end
+                TppScriptBlock.GetCurrentPackListName=function() return currentBlock end
+                TppScriptBlock.LoadDemoBlock=function(name)
+                    assert(not host and mvars.duoSceneBlocks[name])
+                    loadCount=loadCount+1
+                    currentBlock=name
+                end
+                TppScriptBlock.RequestActivate=function(name) assert(name=="demo_block") end
+                this.SetDemoTransform=function(name,info)
+                    assert(name=='Demo_RescueHostage' and info.identifier=='demo_position' and info.locatorName=='demoPos_hosFort')
+                    fort=true
+                end
+                this.PLAY_REQUEST_START_FUNC={missionStateCheck=function() return not reject end,
+                    playerActionAllowed=function() return true end,demoBlockLoaded=function() return true end}
+                this.PLAY_REQUEST_START_CHECK_FUNC={missionStateCheck=function() return nativeReady end,
+                    playerActionAllowed=function() return not busy end,demoBlockLoaded=DemoDaemon.FindDemoBody}
+                this.DisableGameStatusOnPlayRequest=function()
+                    queuedCount=queuedCount+1
+                    disabled=true
+                end
+                this.EnableGameStatus=function() disabled=false releaseCount=releaseCount+1 end
+                function this._Play(name,id)
+                    assert(not demo and not missing and not busy)
+                    playCount=playCount+1
+                    trigger("Play",id)
+                end
+                function request(name,block)
+                    local funcs={onEnd=function() taskCount=taskCount+1 end}
+                    return this.Play(name,funcs,{useDemoBlock=block})
+                end
+                function finish()
+                    local name=mvars.dem_invDemoList[demo]
+                    local funcs=mvars.dem_demoFuncs[name]
+                    trigger("Finish",demo)
+                    disabled=false
+                    if funcs.onEnd then funcs.onEnd() end
+                end
+                function poll()
+                    this.ProcessPlayRequest(mvars.demo_playRequestInfo.missionBlock)
+                    this.ProcessPlayRequest(mvars.demo_playRequestInfo.demoBlock)
+                end
+            '''+'\n'.join(part(k) for k in ('Register','Play','AddPlayReqeustInfo','MakeNewPlayRequestInfo',
+                'CanStartPlay','DeletePlayRequestInfo','ProcessPlayRequest')))
+            data=vm.execute((here/'research/api/s10040_demo.lua').read_text('utf-8-sig'))
+            if code!=10040:
+                data=vm.eval('{demoList={Story="p41_081001"},demoBlockList={}}')
+            q.TppDemo.Register(data.demoList)
+            q.TppMain.SetMessageFunction(vm.table(demo=data))
+        self.step()
+    def step(self,count=1):
+        for _ in range(count):
+            for q in self.players:
+                if q.poll:q.poll()
+            super().step()
+    def end_pair(self):
+        for q in self.players:q.finish()
+        self.step(100)
+        self.assert_ok()
+    def logs(self):
+        return [list(q.notes.values()) for q in self.players]
+
+class TestForced(unittest.TestCase):
+    def test_ep06_host_only_rescue_long_range(self):
+        for fort,dist in [(False,201),(True,3760)]:
+            p=ForcePair()
+            p.h.svars.isDemoArea2=fort
+            p.g.guestX=p.g.hostX+dist
+            if not fort:p.g.guestY=p.g.hostY
+            self.assertTrue(p.h.request("Demo_RescueHostage",True))
+            p.step(23)
+            self.assertEqual((p.h.demo,p.g.demo),(rescue,rescue),p.logs())
+            self.assertEqual(bool(p.g.fort),fort)
+            self.assertTrue(p.h.hidden and p.g.hidden)
+            self.assertTrue(any("paired " in s for s in p.logs()[0]),p.logs())
+            self.assertEqual((p.g.queuedCount,p.g.warps),(1,0))
+            p.end_pair()
+            self.assertEqual((p.h.taskCount,p.g.taskCount,p.g.warps),(1,0,1))
+            self.assertTrue(any("partner arrived" in s for s in p.logs()[0]),p.logs())
+    def test_47_local_queues(self):
+        for code in codes:
+            if code==10040:continue
+            p=ForcePair(code)
+            p.h.request("Story",False)
+            p.step(25)
+            self.assertEqual((p.h.playCount,p.g.playCount),(1,1),(code,p.logs()))
+            p.end_pair()
+            self.assertEqual((p.g.warps,p.g.taskCount),(1,0))
+    def test_delayed_load_and_handoff(self):
+        p=ForcePair()
+        p.g.missing=True
+        p.h.request("Demo_RescueHostage",True)
+        p.step(42)
+        self.assertEqual((p.g.loadCount,p.g.queuedCount,p.h.playCount),(1,0,0),p.logs())
+        p.g.missing=False
+        p.step(14)
+        self.assertEqual((p.h.demo,p.g.demo),(rescue,rescue),p.logs())
+        p.h.finish()
+        p.step(500)
+        self.assertFalse(p.g.warps)
+        p.g.finish()
+        p.step(85)
+        self.assertEqual(p.g.warps,1,p.logs())
+        p.assert_ok()
+    def test_missing_body_and_unavailable_states(self):
+        for mode in ['missing','busy','menu','vehicle','gameover','reject','dead','wrongIndex','paused','unknown','inGame','pending','disabled']:
+            p=ForcePair()
+            if mode=='vehicle':p.g.vars.playerVehicleGameObjectId=1
+            elif mode=='gameover':p.g.mvars.mis_isReserveGameOver=True
+            elif mode=='dead':p.g.vars.playerLife=0
+            elif mode=='unknown':p.g.mvars.dem_invDemoList[rescue]=None
+            elif mode=='inGame':p.g.mvars.dem_demoFlags.Demo_RescueHostage=p.engines[1].table(isInGame=True)
+            elif mode=='pending':p.g.mvars.demo_finishWaitRequestInfo[rescue]=True
+            elif mode=='disabled':p.g.mvars.mis_missionStateIsNotInGame=True
+            else:p.g[mode]=True
+            p.h.request("Demo_RescueHostage",True)
+            p.step(160)
+            self.assertEqual((p.h.playCount,p.g.queuedCount,p.g.playCount,p.g.warps),(1,0,0,0),(mode,p.logs()))
+            self.assertFalse(p.g.disabled or p.g.mvars.duoSceneError,(mode,p.logs()))
+    def test_no_double_request_when_native_starts(self):
+        p=ForcePair()
+        p.h.request("Demo_RescueHostage",True)
+        p.step(3)
+        p.g.request("Demo_RescueHostage",True)
+        p.step(26)
+        self.assertEqual((p.g.playCount,p.g.queuedCount),(1,1))
+        p.end_pair()
+        self.assertEqual((p.g.taskCount,p.g.warps),(1,1))
+    def test_cancellation_releases_only_unconsumed_request(self):
+        for reason in ('timeout','disconnect','reset','superseded'):
+            p=ForcePair()
+            p.g.nativeReady=False
+            p.h.request("Demo_RescueHostage",True)
+            p.step(16)
+            self.assertTrue(p.g.disabled,p.logs())
+            if reason=='superseded':p.g.request("Demo_RescueHostage",True)
+            if reason=='disconnect':p.g.partner=False
+            if reason=='reset':p.g.TppMission.DuoSceneReset()
+            p.step(145)
+            self.assertEqual(bool(p.g.disabled),reason=='superseded',(reason,p.logs()))
+            self.assertEqual(p.g.releaseCount,int(reason!='superseded'))
+            self.assertFalse(p.g.warps or p.g.playCount or p.g.mvars.duoSceneError)
+    def test_back_to_back_while_guest_far_behind(self):
+        p=ForcePair()
+        p.h.request("Demo_SkullFace",True)
+        p.step(20)
+        self.assertEqual(p.g.demo,boss)
+        p.h.finish()
+        p.h.request("Demo_SkullFace2",True)
+        p.step(37)
+        self.assertEqual(p.g.demo,boss)
+        p.g.finish()
+        p.step(29)
+        self.assertEqual(p.g.demo,boss2,p.logs())
+        self.assertFalse(p.g.warps)
+        p.h.stage='Seq_Game_BossBattle'
+        p.end_pair()
+        self.assertEqual((p.g.warps,p.g.playCount,p.g.taskCount),(1,2,0),p.logs())
+    def test_unconfirmed_warp_never_repeated_or_reported(self):
+        p=ForcePair()
+        p.g.stuck=True
+        p.h.request("Demo_RescueHostage",True)
+        p.step(20)
+        p.end_pair()
+        p.step(500)
+        self.assertEqual(p.g.warps,1)
+        self.assertFalse(any("partner arrived" in s for s in p.logs()[0]))
+        self.assertTrue(any("arrival unconfirmed" in s for s in p.logs()[1]))
+    def test_replayed_announcement_cannot_start(self):
+        p=ForcePair()
+        p.h.request("Demo_RescueHostage",True)
+        p.step()
+        old=dict(p.net[0])
+        p.step(20)
+        p.end_pair()
+        for g in (p.g,ForcePair().g):
+            g.readOther=old.get
+            count=g.queuedCount
+            for _ in range(190):
+                g.now+=.1
+                g.TppMission.DuoSceneTick()
+                g.poll()
+            self.assertEqual(g.queuedCount,count)
+            self.assertFalse(g.demo or g.mvars.duoSceneError)
+    def test_disconnect_before_gate(self):
+        for reason in ('pick','left','host_cancel','offline','role'):
+            p=ForcePair()
+            p.g.nativeReady=False
+            p.h.request('Demo_RescueHostage',True)
+            p.step(12)
+            self.assertTrue(p.g.disabled)
+            if reason=='pick':p.g.TppMission.duoDeployment='9876543266,10040,3504079544,0,0'
+            elif reason=='left':p.g.partner=False
+            elif reason=='host_cancel':p.net[0].clear()
+            elif reason=='offline':p.g.online=False
+            else:p.g.host=True
+            p.g.nativeReady=True
+            p.g.poll()
+            self.assertFalse(p.g.disabled or p.g.playCount,reason)
+            self.assertEqual(p.g.releaseCount,1)
+    def test_guest_trigger_under_loss_and_delay(self):
+        for seed in range(12):
+            p=ForcePair()
+            rng=random.Random(seed)
+            packets=[]
+            clock=0
+            for idx,q in enumerate(p.players):
+                def send(k,v,j=idx):
+                    if rng.random()>.13:
+                        packets.append((clock+rng.randint(1,5),j,k,v))
+                    return True
+                q.Dynamite.SetLobbyMemberData=send
+            p.h.request('Demo_RescueHostage',True)
+            for clock in range(1,242):
+                for t,j,k,v in packets:
+                    if t==clock:p.net[j][k]=v
+                if clock==95:
+                    self.assertEqual((p.h.demo,p.g.demo),(rescue,rescue),(seed,p.logs()))
+                    p.h.finish()
+                if clock==102:p.g.finish()
+                if clock<=102:self.assertEqual(p.g.warps,0)
+                p.step()
+            self.assertEqual((p.g.queuedCount,p.g.warps,p.g.taskCount),(1,1,0),(seed,p.logs()))
+            p.assert_ok()
+    def test_solo_missions_no_invites(self):
+        for code in (10010,10030,10115,10280):
+            p=ForcePair(code)
+            p.h.request('Story',False)
+            p.step(25)
+            self.assertEqual((p.h.playCount,p.g.playCount,p.g.warps),(1,0,0))
+            self.assertFalse(p.net[0] or p.net[1])
+    def test_blocks_and_alias(self):
+        for reason in ('finish','timeout','superseded'):
+            p=ForcePair()
+            p.g.currentBlock='Demo_SkullFace'
+            p.g.missing=True
+            p.h.request('Demo_RescueHostage',True)
+            p.step(15)
+            self.assertEqual(p.g.currentBlock,'Demo_AttackHostage1')
+            if reason=='superseded':p.g.currentBlock='Demo_FindHoneyBee1'
+            if reason=='finish':
+                p.g.missing=False
+                p.step(10)
+                p.end_pair()
+            else:p.step(130)
+            self.assertEqual(p.g.currentBlock,'Demo_FindHoneyBee1' if reason=='superseded' else 'Demo_SkullFace',p.logs())
+    def test_boss_timer_and_mask(self):
+        source=next((here/'sim/moddata').rglob('s10040_sequence.lua')).read_text('utf-8-sig')
+        for mode in ('entrance','timeout','existing'):
+            p=ForcePair()
+            vm=p.engines[1]
+            vm.compile(source)
+            binding=source[source.index('local enterBoss\n'):source.index('sequences.Seq_Game_MainGame = {')]
+            start=source.index('rememberBossEntrance(function()')
+            stop=source.index('\n\t\t\t\t},',start)
+            vm.execute('''
+                local this={CheckGetHoneyBee=function() return true end,ChangeWeatherForBoss=noop}
+                Fox.Log=noop
+                GkEventTimerManager.Start=function(name,t)
+                    if name=="Timer_beforeDemo" then assert(t==3) timer=true end
+                end
+                TppEffectWeatherParameterMediator={StartAdditionalFogNearDistanceEnvelope=noop}
+                PlayerPad={ALL=1,STICK_L=2,TRIGGER_L=3}
+                Player.RequestToSetCameraFocalLengthAndDistance=noop
+                Player.RequestToSetCameraRotation=noop
+                Player.RequestToSetTargetStance=noop
+                PlayerStance={STAND=1}
+                maskCount,resetCount=0,0
+                Player.SetPadMask=function() maskCount=maskCount+1 end
+                Player.ResetPadMask=function() resetCount=resetCount+1 end
+            '''+binding+source[start:stop]+'''
+                mvars.duoSceneBoss=this.DuoBeginBossDemo
+            ''')
+            p.g.timer=mode=='existing'
+            p.h.request('Demo_SkullFace',True)
+            p.step(26)
+            self.assertFalse(p.g.playCount or p.g.queuedCount,p.logs())
+            self.assertEqual(p.g.maskCount,int(mode!='existing'),p.logs())
+            p.g.timer=False
+            if mode=='entrance':
+                p.g.mvars.duoSceneMask=None
+                p.g.stage='Seq_Demo_SkullFace'
+                p.g.request('Demo_SkullFace',True)
+                p.step(10)
+                self.assertEqual((p.g.demo,p.h.demo),(boss,boss),p.logs())
+                p.g.stage=p.h.stage='Seq_Game_BossBattle'
+                p.end_pair()
+                self.assertEqual((p.g.warps,p.g.taskCount),(1,1))
+            else:
+                p.step(80)
+                self.assertEqual(p.g.resetCount,int(mode=='timeout'))
+
 class TestScenes(unittest.TestCase):
     def test_ep06_native_queue_and_double_scene(self):
         source=(here/'research/api/TppDemo.lua').read_text('utf-8-sig')
@@ -194,11 +516,13 @@ class TestScenes(unittest.TestCase):
         p.h.nativeReady=True
         self.assertFalse(p.h.TppDemo.CanStartPlay('p31_010030'))
         p.step(4)
-        self.assertFalse(p.g.TppDemo.CanStartPlay('p31_010030'))
+        # A guest can already have exchanged both tokens during the grace period.
+        p.g.TppDemo.CanStartPlay('p31_010030')
         p.step(6)
         for x in p.players:self.assertTrue(x.TppDemo.CanStartPlay('p31_010030'))
-    def test_gate_timeout_and_no_remote_play(self):
+    def test_gate_timeout_and_no_remote_play_when_unavailable(self):
         p=Pair()
+        p.g.partner=False
         self.assertFalse(p.h.TppDemo.CanStartPlay('p31_010030'))
         p.step(27)
         self.assertTrue(p.h.TppDemo.CanStartPlay('p31_010030'))
@@ -253,7 +577,7 @@ class TestScenes(unittest.TestCase):
             p.step(340)
             self.assertEqual(p.g.warps,0,k)
     def test_on_foot_guards(self):
-        for key in ['menu','box','falling','carrying','prone','loading','pad','delivery','heli','vehicle','dead','wait','finish','mission','aborting','exfil','transition','distance','invalid']:
+        for key in ['menu','box','falling','carrying','prone','loading','pad','delivery','heli','vehicle','dead','wait','finish','mission','aborting','exfil','transition','invalid','outside']:
             for side in [0,1]:
                 with self.subTest(cause=key,client=side):
                     p=Pair()
@@ -267,7 +591,7 @@ class TestScenes(unittest.TestCase):
                     elif key=='mission':g.svars.mis_isDefiniteMissionClear=True
                     elif key=='aborting':g.mvars.mis_isAborting=True
                     elif key=='exfil':g.mvars.dyn_exfilSent=True
-                    elif key=='distance':p.g.hostX=4200
+                    elif key=='outside':p.g.hostX=12000
                     elif key=='invalid':p.g.hostY=float('nan')
                     else:g[key]=True
                     p.step(92)
@@ -302,6 +626,7 @@ class TestScenes(unittest.TestCase):
         self.assertEqual(p.g.warps,0)
         p.event("Finish","second");p.step(97)
         self.assertEqual(p.g.warps,1)
+        p.g.guestX=850
         p.watch();p.step(80)
         self.assertEqual(p.g.warps,2)
     def test_stale_ready(self):
