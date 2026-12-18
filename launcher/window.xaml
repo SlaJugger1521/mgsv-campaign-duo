@@ -1,0 +1,91 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Campaign Duo" Width="784" Height="548" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanMinimize" Background="#111817" Foreground="#F6F5ED" FontFamily="Segoe UI" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#F0F2E9"/><Setter Property="Background" Value="#242F2D"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#394440"/>
+   <Setter Property="Padding" Value="14,6"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Border Name="Rect" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Rect" Property="Opacity" Value=".83"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Rect" Property="BorderBrush" Value="#FFF6C5"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Rect" Property="Opacity" Value=".6"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Rect" Property="Opacity" Value=".42"/></Trigger>
+     </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#C0CCC5"/><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="6,6"/>
+  </Style>
+  <Style x:Key="caps" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="#A7B8AF"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+ </Window.Resources>
+ <Border BorderThickness="1" BorderBrush="#39433F">
+ <Grid Name="Root" Background="#111817">
+  <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="176"/><RowDefinition/><RowDefinition Height="56"/></Grid.RowDefinitions>
+  <Grid Name="Bar" Background="#151D1C">
+   <StackPanel Orientation="Horizontal" Margin="26,0,0,0" VerticalAlignment="Center">
+    <Path Data="M0,8 L12,0 L24,8 V13 L12,5 L0,13 Z M0,17 L12,9 L24,17 V22 L12,14 L0,22Z" Fill="#FFBC54" Margin="0,0,13,0"/>
+    <TextBlock Text="CAMPAIGN DUO" FontSize="15" VerticalAlignment="Center" FontWeight="Bold"/>
+    <Border BorderThickness="1,0,0,0" BorderBrush="#44524D" Margin="17,3,14,2"/>
+    <TextBlock FontSize="13" Foreground="#A5B2AC" Text="MGSV" VerticalAlignment="Center"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+    <TextBlock Name="Role" Text="Хост" VerticalAlignment="Center" Margin="0,0,22,1" Foreground="#B4C7BB" FontSize="14"/>
+    <Button Name="Min" Width="40" Height="36" Style="{StaticResource link}" ToolTip="Свернуть"><Path Data="M0,6 H13" Stroke="#D5DFD9" StrokeThickness="1.4"/></Button>
+    <Button Name="CloseBtn" Width="40" Height="36" Style="{StaticResource link}" ToolTip="Закрыть"><Path Data="M0,0 L12,12 M0,12 L12,0" Stroke="#D5DFD9" StrokeThickness="1.5"/></Button>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Row="1" ClipToBounds="True">
+    <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.28"><GradientStop Color="#1C2826"/><GradientStop Color="#243E35" Offset=".72"/><GradientStop Color="#26372D" Offset="1"/></LinearGradientBrush></Grid.Background>
+    <Canvas Name="Map" IsHitTestVisible="False"/>
+    <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#1B2825"/><GradientStop Color="#F01B2825" Offset=".38"/><GradientStop Color="#001B2825" Offset=".76"/></LinearGradientBrush></Border.Background></Border>
+    <StackPanel Margin="32,25,0,0">
+      <TextBlock Text="METAL GEAR SOLID V   /   THE PHANTOM PAIN" Foreground="#F4BE72" FontSize="12" FontWeight="Bold"/>
+      <TextBlock Text="Совместная кампания" FontWeight="SemiBold" FontSize="33" Margin="-2,4,0,16"/>
+      <StackPanel Orientation="Horizontal" Height="30">
+       <TextBlock Text="Установлено" Foreground="#C3D0C8" VerticalAlignment="Center" FontSize="14"/>
+       <TextBlock Name="Current" Text="—" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,20,1"/>
+       <Border BorderBrush="#566A61" BorderThickness="1,0,0,0" Margin="0,6,19,6"/>
+       <TextBlock Text="Доступно" Foreground="#C3D0C8" VerticalAlignment="Center" FontSize="14"/>
+       <TextBlock Name="Latest" Text="—" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,1"/>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+  <Grid Grid.Row="2" Margin="32,23,32,17">
+    <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition Height="66"/><RowDefinition Height="7"/><RowDefinition Height="12"/><RowDefinition Height="51"/><RowDefinition/></Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+      <Ellipse Name="Signal" Fill="#FFBD57" Width="9" Height="9" Margin="0,3,11,0"/>
+      <TextBlock Name="Title" FontSize="20" FontWeight="SemiBold" Text="Проверяю версию…"/>
+    </StackPanel>
+    <TextBlock Name="Body" Grid.Row="1" TextWrapping="Wrap" Foreground="#BDCAC2" FontSize="15" LineHeight="21" VerticalAlignment="Top" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+    <ProgressBar Name="Progress" Grid.Row="2" VerticalAlignment="Top" IsIndeterminate="True" BorderThickness="0" Height="3" Background="#2C3833" Foreground="#FFBD57" />
+    <Grid Grid.Row="4">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.16*"/><ColumnDefinition Width="13"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="13"/><ColumnDefinition Width="50"/></Grid.ColumnDefinitions>
+      <Button Name="Update" Background="#FFBE59" BorderBrush="#FFBE59" Foreground="#151B17" FontSize="16">
+        <StackPanel Orientation="Horizontal"><Path Name="Down" Data="M8,0 V11 M2,6 L8,12 L14,6 M0,12 V16 H16 V12" Stroke="#18221C" StrokeLineJoin="Round" StrokeThickness="1.9" VerticalAlignment="Center" Margin="0,0,11,0"/><TextBlock Name="UpdateText" Text="Обновить мод"/></StackPanel>
+      </Button>
+      <Button Name="Play" Grid.Column="2" FontSize="16">
+        <StackPanel Orientation="Horizontal"><Path Name="Tri" Data="M0,0 L13,8 L0,16 Z" Fill="#EEF6EA" Margin="0,0,12,0" VerticalAlignment="Center"/><TextBlock Name="PlayText" Text="Играть в Steam"/></StackPanel>
+      </Button>
+      <Button Name="Refresh" Grid.Column="4" ToolTip="Проверить обновления" AutomationProperties.Name="Проверить обновления" Padding="0"><Path Stroke="#D6DFD8" StrokeThickness="1.8" Data="M16,5 A8,8 0 1 0 16,13 M16,0 V6 H10" StrokeLineJoin="Round"/></Button>
+    </Grid>
+    <TextBlock Name="Network" Grid.Row="5" FontSize="12" Foreground="#A5B6AC" Margin="0,12,0,0" TextWrapping="Wrap"/>
+  </Grid>
+  <Border Grid.Row="3" BorderThickness="0,1,0,0" BorderBrush="#2D3934" Background="#141C1A">
+    <Grid Margin="25,0,25,0">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Name="Folder" Style="{StaticResource link}" Content="Папка игры" ToolTip="Выбрать MGS_TPP"/>
+        <Button Name="Backups" Style="{StaticResource link}" Content="Резервные копии" Margin="14,0,0,0"/>
+        <Button Name="Rollback" Style="{StaticResource link}" Content="Вернуть 0.2.0" Margin="14,0,0,0" ToolTip="Восстановить базовую версию мода, сохранив прогресс"/>
+      </StackPanel>
+      <Button Name="Github" Style="{StaticResource link}" VerticalAlignment="Center" HorizontalAlignment="Right" Content="GitHub  ↗" ToolTip="Campaign Duo Launcher 1.0.0"/>
+    </Grid>
+  </Border>
+ </Grid>
+ </Border>
+</Window>
