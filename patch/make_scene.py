@@ -1,4 +1,4 @@
-"""Build a cumulative 0.2.0 -> 0.2.4-test Lua change set for Campaign Duo Launcher."""
+"""Build a cumulative 0.2.0 -> 0.2.5-test Lua change set for Campaign Duo Launcher."""
 import base64, json, difflib, hashlib, shutil
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -8,6 +8,8 @@ old=turned/'gearfix/installer/edits.json'
 def sha(blob):return hashlib.sha256(blob).hexdigest()
 assert sha(old.read_bytes())=='e3d77d62d9f419a3520218c4554626601ebd315ceb3eda39313e271659245f72'
 delta=json.loads(old.read_bytes())
+originalList='a8ab284396a270ab016fa9932b3aa96274a17558f28d7687f28ca7c09a3c037f'
+delta.append(dict(Path='/Assets/tpp/script/list/TppMissionList.lua',Pack='',Old=originalList,New=originalList,Edits=[]))
 def norm(p):return p.read_bytes().replace(b'\r\n',b'\n')
 def edit(input,rec):
     assert sha(input)==rec['Old'],rec['Path']
@@ -24,15 +26,15 @@ def once(text,subject,replacement):
     return text.replace(subject,replacement)
 def main(s):
     s=once(s,'"duo_mg1"','"duo_loot1"')
-    reset='\n\tpcall(TppMission.DuoSceneReset)'
+    reset='\n\tpcall(TppMission.DuoJeepReset)\n\tpcall(TppMission.DuoSceneReset)'
     for name in ('OnAllocate(n)','OnReload(n)','OnTerminate(e)'):
         k='function e.'+name
         s=once(s,k,k+reset)
     s=once(s,'\tmvars.duoGuns,','\tmvars.duoSceneCounts,mvars.duoSceneError=nil,nil\n\tmvars.duoGuns,')
-    s=once(s,'local duoInfo =','local duoDemoCategory = Fox.StrCode32("Demo")\nlocal duoInfo =')
+    s=once(s,'local duoInfo =','local duoDemoCategory = Fox.StrCode32("Demo")\nlocal duoPlayerCategory = Fox.StrCode32("Player")\nlocal duoInfo =')
     k='function e.SetMessageFunction(e)'
     s=once(s,k,k+'\n\tif mvars then\n\t\tmvars.duoSceneBlocks=e.demo and e.demo.demoBlockList\n\t\tmvars.duoSceneBoss=e.sequence and e.sequence.DuoBeginBossDemo\n\tend')
-    s=once(s,'\tlocal checkFulton =','\tif e==duoDemoCategory then pcall(TppMission.DuoSceneEvent,i,a) end\n\tlocal checkFulton =')
+    s=once(s,'\tlocal checkFulton =','\tif e==duoPlayerCategory then pcall(TppMission.DuoJeepMessage,i,a,p,t) end\n\tif e==duoDemoCategory then pcall(TppMission.DuoSceneEvent,i,a) end\n\tlocal checkFulton =')
     return s
 def honeybee(s):
     # Share the local guarded entrance, including its 3-second timer and normal
@@ -66,9 +68,31 @@ end
 '''+anchor)
 def mission(s):
     s=once(s,norm(turned/'gearfix/gear.lua').decode().rstrip(),norm(here/'gear.lua').decode().rstrip())
-    s=once(s,'\te.DynamiteLobbyUpdate()\n','\te.DynamiteLobbyUpdate()\n\te.DuoSceneTick()\n')
-    s=once(s,'function e.DynamiteExfilUpdate()',norm(here/'scene.lua').decode().rstrip()+'\nfunction e.DynamiteExfilUpdate()')
+    s=once(s,'\te.DynamiteLobbyUpdate()\n','\te.DynamiteLobbyUpdate()\n\te.DuoJeepTick()\n\te.DuoSceneTick()\n')
+    for fn in ('EstablishedMissionClear','EstablishedMissionAbort','EstablishedGameOver'):
+        start='function e.'+fn+'()'
+        s=once(s,start,start+'\n\tpcall(e.DuoJeepReset)')
+    for fn in ('SeizeReliefVehicleOnClear','SeizeReliefVehicleOnAbort','SeizeReliefVehicleOnForceGoToMb','ExecuteVehicleSaveCarryOnClear','ExecuteVehicleSaveCarryOnAbort'):
+        start='function e.'+fn+'()'
+        s=once(s,start,start+'\n\tlocal duoOk,duoBlock=pcall(e.DuoJeepBlocksSave,'+str('Carry' in fn).lower()+')\n\tif duoOk and duoBlock then return end')
+    for module in ('scene.lua','jeep.lua'):
+        s=once(s,'function e.DynamiteExfilUpdate()',norm(here/module).decode().rstrip()+'\nfunction e.DynamiteExfilUpdate()')
     return s
+def missions(s):
+    head='function a.GetMissionPackagePath(p)'
+    s=once(s,head,'''local function duoJeepPacks(code,packs)
+    if type(packs)~="table" or not TppMain.IsCoop(code) or not Dynamite.IsLobbyClient() then return end
+    local pick=TppMission.duoDeployment
+    if type(pick)~="string" or TppMission.DynamiteParseSelect(pick)~=code then return end
+    local actual={}
+    for _,path in ipairs(packs) do actual[path]=true end
+    local assets=TppDefine.MISSION_COMMON_PACK
+    for _,path in ipairs({assets.EAST_LV,assets.WEST_LV}) do
+        if type(path)=="string" and not actual[path] then table.insert(packs,path) actual[path]=true end
+    end
+end
+'''+head)
+    return once(s,'\treturn a\nend\nif Mission.SetLocationPackagePathFunc','\tpcall(duoJeepPacks,p,a)\n\treturn a\nend\nif Mission.SetLocationPackagePathFunc')
 dest=here/'sim/moddata'
 for p in baseline.rglob('*.lua'):
     dst=dest/p.relative_to(baseline)
@@ -81,7 +105,7 @@ for rec in delta:
     else:rel=Path(Path(name).parent.name+'_area_fpkd')/name.lstrip('/')
     data=norm(baseline/rel)
     latest=edit(data,rec)
-    func={'TppMain.lua':main,'TppMission.lua':mission,'s10040_sequence.lua':honeybee}.get(rel.name)
+    func={'TppMain.lua':main,'TppMission.lua':mission,'s10040_sequence.lua':honeybee,'TppMissionList.lua':missions}.get(rel.name)
     if func:
         new=func(latest.decode()).encode()
         before=data.splitlines(True);after=new.splitlines(True)
@@ -93,7 +117,7 @@ for rec in delta:
         latest=edit(data,rec)
         changed+=1
     (dest/rel).write_bytes(latest)
-assert changed==3 and len(delta)==43
+assert changed==4 and len(delta)==44
 result=here/'edits.json'
 result.write_bytes(json.dumps(delta,indent=2).encode('ascii'))
-print('0.2.4-test',result.stat().st_size,sha(result.read_bytes()))
+print('0.2.5-test',result.stat().st_size,sha(result.read_bytes()))
