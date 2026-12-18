@@ -1,4 +1,4 @@
-"""Build a cumulative 0.2.0 -> 0.2.3-test Lua change set for Campaign Duo Launcher."""
+"""Build a cumulative 0.2.0 -> 0.2.4-test Lua change set for Campaign Duo Launcher."""
 import base64, json, difflib, hashlib, shutil
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -23,6 +23,7 @@ def once(text,subject,replacement):
     assert text.count(subject)==1,subject
     return text.replace(subject,replacement)
 def main(s):
+    s=once(s,'"duo_mg1"','"duo_loot1"')
     reset='\n\tpcall(TppMission.DuoSceneReset)'
     for name in ('OnAllocate(n)','OnReload(n)','OnTerminate(e)'):
         k='function e.'+name
@@ -64,6 +65,7 @@ end
 
 '''+anchor)
 def mission(s):
+    s=once(s,norm(turned/'gearfix/gear.lua').decode().rstrip(),norm(here/'gear.lua').decode().rstrip())
     s=once(s,'\te.DynamiteLobbyUpdate()\n','\te.DynamiteLobbyUpdate()\n\te.DuoSceneTick()\n')
     s=once(s,'function e.DynamiteExfilUpdate()',norm(here/'scene.lua').decode().rstrip()+'\nfunction e.DynamiteExfilUpdate()')
     return s
@@ -94,4 +96,4 @@ for rec in delta:
 assert changed==3 and len(delta)==43
 result=here/'edits.json'
 result.write_bytes(json.dumps(delta,indent=2).encode('ascii'))
-print('0.2.3-test',result.stat().st_size,sha(result.read_bytes()))
+print('0.2.4-test',result.stat().st_size,sha(result.read_bytes()))
