@@ -1,0 +1,786 @@
+[
+  {
+    "Path": "/Assets/tpp/script/lib/TppMission.lua",
+    "Pack": "",
+    "Old": "a7383600548364e8ff5bbb0ec32bc2089495ac7d0ead20729431ad70f4f1999b",
+    "New": "0962ad2da9b5918a17eff381a048167d288c35997632d2c9f0598c899469b758",
+    "Edits": [
+      {
+        "Offset": 29769,
+        "Delete": 0,
+        "Add": "CWlmIFRwcE1haW4uSXNDb29wKHZhcnMubWlzc2lvbkNvZGUpIHRoZW4KCQltdmFycy5kdW9DbG9zaW5nID0gdHJ1ZQoJCWUuZHluX2hvc3RSZWFkeUF0ID0gbmlsCgkJZS5keW5faG9zdFdhaXRMYW5kaW5nID0gZmFsc2UKCQlpZiBEeW5hbWl0ZS5Jc0hvc3QoKSB0aGVuCgkJCXBjYWxsKER5bmFtaXRlLlNldExvYmJ5UmVhZHksMCkKCQllbmQKCQlEeW5hbWl0ZS5Mb2coImR1bzogbWlzc2lvbiBmaW5pc2hlZCwgY2xvc2luZyBzZXNzaW9uIikKCWVuZAo="
+      },
+      {
+        "Offset": 105452,
+        "Delete": 0,
+        "Add": "CWlmIFRwcE1haW4uSXNDb29wKHZhcnMubWlzc2lvbkNvZGUpIGFuZCAobXZhcnMuZHVvQ2xvc2luZyBvcgoJCXN2YXJzLm1pc19pc0RlZmluaXRlTWlzc2lvbkNsZWFyIG9yIG12YXJzLm1pc19pc1Jlc2VydmVNaXNzaW9uQ2xlYXIpIHRoZW4gcmV0dXJuIGVuZAo="
+      },
+      {
+        "Offset": 128960,
+        "Delete": 0,
+        "Add": "LS0gQ2FtcGFpZ24gRHVvIDAuMi4xIHRlc3QuIEV4Y2hhbmdlIG9ubHkgbmFtZWQsIG1vdW50ZWQgbWFjaGluZSBndW5zIGluIG9uZSBkZXBsb3ltZW50LgpkbwogIGxvY2FsIGNoYW5uZWwgPSAiZHVvX21nMSIKICBsb2NhbCBFQVNULCBXRVNUID0gMTg0NTQ2NTI2NSwgMjIwNzk5ODkxNgogIGxvY2FsIGZ1bmN0aW9uIHZhcmlhbnQoeCkKICAgIGlmIHggPT0gRUFTVCB0aGVuIHJldHVybiAiRSIgZW5kCiAgICBpZiB4ID09IFdFU1Qgb3IgeCA9PSBXRVNULTQyOTQ5NjcyOTYgdGhlbiByZXR1cm4gIlciIGVuZAogIGVuZAogIGxvY2FsIGZ1bmN0aW9uIHZhbGlkTmFtZShrZXkpCiAgICByZXR1cm4gdHlwZShrZXkpPT0ic3RyaW5nIiBhbmQgI2tleTw9NTAgYW5kIGtleTptYXRjaCgiXlsld19dKyQiKX49bmlsCiAgZW5kCiAgbG9jYWwgZnVuY3Rpb24gbG9va3VwKGtleSkKICAgIGlmIG5vdCB2YWxpZE5hbWUoa2V5KSB0aGVuIHJldHVybiBlbmQKICAgIGxvY2FsIGluZm8gPSBtdmFycy5naW1faWRlbnRpZmllclBhcmFtVGFibGUgYW5kIG12YXJzLmdpbV9pZGVudGlmaWVyUGFyYW1UYWJsZVtrZXldCiAgICBpZiBub3QgaW5mbyBvciBub3QgaW5mby50eXBlIG9yIGluZm8udHlwZX49VHBwR2FtZU9iamVjdC5HQU1FX09CSkVDVF9UWVBFX01BQ0hJTkVHVU4gb3IKICAgICAgIHR5cGUoaW5mby5sb2NhdG9yTmFtZSl+PSJzdHJpbmciIG9yIHR5cGUoaW5mby5kYXRhU2V0TmFtZSl+PSJzdHJpbmciIHRoZW4gcmV0dXJuIGVuZAogICAgcmV0dXJuIGluZm8KICBlbmQKICBsb2NhbCBmdW5jdGlvbiBpZGVudGlmeShpZCxsb2NhdG9yLGRhdGEpCiAgICBpZiBub3QgVHBwLklzTWFjaGluZUd1bihpZCkgdGhlbiByZXR1cm4gZW5kCiAgICBsb2NhbCBuYW1lPVRwcEdpbW1pY2suR2V0R2ltbWlja0lEKGlkLGxvY2F0b3IsZGF0YSkKICAgIGlmIGxvb2t1cChuYW1lKSB0aGVuIHJldHVybiBuYW1lIGVuZAogIGVuZAogIGxvY2FsIGZ1bmN0aW9uIHN1cHBvcnRlZCgpCiAgICBsb2NhbCB0LGM9VHBwVGVybWluYWwuR0lNTUlDS19SRVNPVVJDRV9JRF9UQUJMRSxUcHBNb3RoZXJCYXNlTWFuYWdlbWVudENvbnN0CiAgICByZXR1cm4gdCBhbmQgYyBhbmQgYy5SRVNPVVJDRV9JRF9FTVBMQUNFTUVOVF9HVU5fRUFTVCBhbmQgYy5SRVNPVVJDRV9JRF9FTVBMQUNFTUVOVF9HVU5fV0VTVAogICAgICBhbmQgdFtFQVNUXT09Yy5SRVNPVVJDRV9JRF9FTVBMQUNFTUVOVF9HVU5fRUFTVCBhbmQgdFtXRVNUXT09Yy5SRVNPVVJDRV9JRF9FTVBMQUNFTUVOVF9HVU5fV0VTVAogICAgICBhbmQgdHlwZShUcHBUZXJtaW5hbC5PbkZ1bHRvbkdpbW1pY2tDb21tb24pPT0iZnVuY3Rpb24iIGFuZCB0eXBlKFRwcEdpbW1pY2suSGlkZSk9PSJmdW5jdGlvbiIKICAgICAgYW5kIHR5cGUoVHBwR2ltbWljay5HZXRHYW1lT2JqZWN0SWQpPT0iZnVuY3Rpb24iIGFuZCB0eXBlKFRwcEdpbW1pY2suR2V0R2ltbWlja0lEKT09ImZ1bmN0aW9uIgogIGVuZAogIGxvY2FsIG5hdGl2ZSxndWFyZAogIGxvY2FsIGZ1bmN0aW9uIGVuc3VyZUd1YXJkKCkKICAgIGlmIGd1YXJkIHRoZW4gcmV0dXJuIGd1YXJkPT1UcHBUZXJtaW5hbC5PbkZ1bHRvbkdpbW1pY2tDb21tb24gZW5kCiAgICBpZiBub3Qgc3VwcG9ydGVkKCkgdGhlbiByZXR1cm4gZmFsc2UgZW5kCiAgICBuYXRpdmU9VHBwVGVybWluYWwuT25GdWx0b25HaW1taWNrQ29tbW9uCiAgICBndWFyZD1mdW5jdGlvbihpZCxsb2MsZGF0YSxyZXNvdXJjZSxleHRyYSxwbGF5ZXIsLi4uKQogICAgICBsb2NhbCBzdGF0ZT1tdmFycyBhbmQgbXZhcnMuZHVvR3VucwogICAgICBpZiBzdGF0ZSBhbmQgc3RhdGUuY29kZT09dmFycy5taXNzaW9uQ29kZSBhbmQgdmFyaWFudChyZXNvdXJjZSkgdGhlbgogICAgICAgIGxvY2FsIG9rLGs9cGNhbGwoaWRlbnRpZnksaWQsbG9jLGRhdGEpCiAgICAgICAgaWYgb2sgYW5kIGsgdGhlbgogICAgICAgICAgaWYgc3RhdGUuY2xhaW1lZFtrXSB0aGVuCiAgICAgICAgICAgIER5bmFtaXRlLkxvZygiZHVvOiBtZyBhbHJlYWR5IHByb2Nlc3NlZCAiLi5rKQogICAgICAgICAgICByZXR1cm4KICAgICAgICAgIGVuZAogICAgICAgICAgaWYgbm90IG12YXJzLnRybV9pc1NraXBBZGRSZXNvdXJjZVRvVGVtcEJ1ZmZlciB0aGVuCiAgICAgICAgICAgIHN0YXRlLmNsYWltZWRba109ImdhbWUiCiAgICAgICAgICAgIHN0YXRlLnNlZW5ba109dmFyaWFudChyZXNvdXJjZSkKICAgICAgICAgIGVuZAogICAgICAgIGVuZAogICAgICBlbmQKICAgICAgcmV0dXJuIG5hdGl2ZShpZCxsb2MsZGF0YSxyZXNvdXJjZSxleHRyYSxwbGF5ZXIsLi4uKQogICAgZW5kCiAgICBUcHBUZXJtaW5hbC5PbkZ1bHRvbkdpbW1pY2tDb21tb249Z3VhcmQKICAgIHJldHVybiBUcHBUZXJtaW5hbC5PbkZ1bHRvbkdpbW1pY2tDb21tb249PWd1YXJkCiAgZW5kCiAgbG9jYWwgZnVuY3Rpb24gcHVibGlzaChzdCxub3cpCiAgICBpZiBub3c8c3Quc2VuZEF0IHRoZW4gcmV0dXJuIGVuZAogICAgbG9jYWwgbXNnPXN0LnRhZwogICAgZm9yIF8sdiBpbiBpcGFpcnMoc3QubGlzdCkgZG8gbXNnPW1zZy4udi4uIjsiIGVuZAogICAgaWYgI21zZz4zNTAwIHRoZW4gcmV0dXJuIGVuZAogICAgaWYgRHluYW1pdGUuU2V0TG9iYnlNZW1iZXJEYXRhKGNoYW5uZWwsbXNnKSB0aGVuIHN0LnNlbmRBdD1ub3crNSBlbHNlIHN0LnNlbmRBdD1ub3crMSBlbmQKICBlbmQKICAtLSBDYWxsZWQgb25seSBhZnRlciBib3RoIG5hdGl2ZSBtZXNzYWdlcyBoYXZlIGJlZW4gY29uc3VtZWQuIE5ldmVyIHJlc2VuZCBhIG1pcnJvcmVkIGV2ZW50LgogIGZ1bmN0aW9uIGUuRHVvR3VuRXZlbnQoaWQsaW5mbykKICAgIGlmIG5vdCBpbmZvIG9yIGluZm9bMV1+PWlkIG9yIG5vdCBUcHAuSXNNYWNoaW5lR3VuKGlkKSB0aGVuIHJldHVybiBlbmQKICAgIGlmIG5vdCBtdmFycy50cm1fZnVsdG9uSW5mbyBvciBtdmFycy50cm1fZnVsdG9uSW5mb1tpZF0gdGhlbiByZXR1cm4gZW5kCiAgICBsb2NhbCBzdD1tdmFycy5kdW9HdW5zCiAgICBpZiBub3Qgc3Qgb3Igc3QuY29kZX49dmFycy5taXNzaW9uQ29kZSBvciBzdC5waWNrfj1lLmR1b0RlcGxveW1lbnQgdGhlbgogICAgICBEeW5hbWl0ZS5Mb2coImR1bzogbWcgbm8gYWN0aXZlIHBhaXIiKQogICAgICByZXR1cm4KICAgIGVuZAogICAgbG9jYWwga2V5PWlkZW50aWZ5KGlkLGluZm9bMl0saW5mb1szXSkKICAgIGlmIG5vdCBrZXkgdGhlbiBEeW5hbWl0ZS5Mb2coImR1bzogbWcgdW5rbm93biBlbXBsYWNlbWVudCIpIHJldHVybiBlbmQKICAgIGlmIHN0LmNsYWltZWRba2V5XT09InBlZXIiIG9yIHN0LnNlbnRba2V5XSB0aGVuIHJldHVybiBlbmQKICAgIGxvY2FsIHY9dmFyaWFudChpbmZvWzRdKQogICAgaWYgbm90IHYgb3Igc3Quc2VlbltrZXldfj12IHRoZW4KICAgICAgc3QuY2xhaW1lZFtrZXldPSJ1bnZlcmlmaWVkIgogICAgICBEeW5hbWl0ZS5Mb2coImR1bzogbWcgc2tpcHBlZCB1bnZlcmlmaWVkIGRlbGl2ZXJ5ICIuLmtleSkKICAgICAgcmV0dXJuCiAgICBlbmQKICAgIGlmICNzdC5saXN0Pj02MCB0aGVuIHJldHVybiBlbmQKICAgIHN0LnNlbnRba2V5XT10cnVlCiAgICBzdC5saXN0WyNzdC5saXN0KzFdPXYuLmtleQogICAgc3Quc2VuZEF0PTAKICAgIER5bmFtaXRlLkxvZygiZHVvOiBtZyBsb2NhbCAiLi5rZXkpCiAgZW5kCiAgbG9jYWwgZnVuY3Rpb24gcmVjZWl2ZShzdCxtc2cpCiAgICBpZiB0eXBlKG1zZyl+PSJzdHJpbmciIG9yICNtc2c+MzUwMCBvciBtc2c6c3ViKDEsI3N0LnRhZyl+PXN0LnRhZyB0aGVuIHJldHVybiBlbmQKICAgIGxvY2FsIGJvZHk9bXNnOnN1Yigjc3QudGFnKzEpCiAgICBsb2NhbCBwYXJzZWQsbj17fSwwCiAgICB3aGlsZSBib2R5fj0iIiBkbwogICAgICBsb2NhbCB2LGssdGFpbD1ib2R5Om1hdGNoKCJeKFtFV10pKFsld19dKyk7KC4qKSQiKQogICAgICBpZiBub3QgayBvciBub3QgdmFsaWROYW1lKGspIG9yIHBhcnNlZFtrXSBvciBuPj02MCB0aGVuIHJldHVybiBlbmQKICAgICAgbj1uKzEKICAgICAgcGFyc2VkW2tdPXYKICAgICAgYm9keT10YWlsCiAgICBlbmQKICAgIGZvciBrLHYgaW4gcGFpcnMocGFyc2VkKSBkbwogICAgICBpZiBub3Qgc3QuY2xhaW1lZFtrXSBhbmQgbm90IHN0LnBlbmRpbmdba10gYW5kIGxvb2t1cChrKSBhbmQgc3QudG90YWw8NjAgdGhlbgogICAgICAgIHN0LnBlbmRpbmdba109dgogICAgICAgIHN0LnRvdGFsPXN0LnRvdGFsKzEKICAgICAgZW5kCiAgICBlbmQKICBlbmQKICBsb2NhbCBmdW5jdGlvbiB0cnlNaXJyb3Ioc3Qsayx2KQogICAgaWYgc3QuY2xhaW1lZFtrXSB0aGVuIHN0LnBlbmRpbmdba109bmlsIHJldHVybiBlbmQKICAgIGxvY2FsIGRhdGE9bG9va3VwKGspCiAgICBpZiBub3QgZGF0YSBvciBtdmFycy50cm1faXNTa2lwQWRkUmVzb3VyY2VUb1RlbXBCdWZmZXIgdGhlbiByZXR1cm4gZW5kCiAgICBsb2NhbCBsb2FkZWQsaWQ9VHBwR2ltbWljay5HZXRHYW1lT2JqZWN0SWQoaykKICAgIGlmIG5vdCBsb2FkZWQgb3Igbm90IGlkIG9yIGlkPT1HYW1lT2JqZWN0Lk5VTExfSUQgb3Igbm90IFRwcC5Jc01hY2hpbmVHdW4oaWQpIHRoZW4gcmV0dXJuIGVuZAogICAgaWYgbXZhcnMudHJtX2Z1bHRvbkluZm8gYW5kIG12YXJzLnRybV9mdWx0b25JbmZvW2lkXSB0aGVuIHJldHVybiBlbmQKICAgIGxvY2FsIGxvYz1Gb3guU3RyQ29kZTMyKGRhdGEubG9jYXRvck5hbWUpCiAgICBsb2NhbCBwYXRoPUZveC5QYXRoRmlsZU5hbWVDb2RlMzIoZGF0YS5kYXRhU2V0TmFtZSkKICAgIGlmIGlkZW50aWZ5KGlkLGxvYyxwYXRoKX49ayB0aGVuIHJldHVybiBlbmQKICAgIGlmIGd1YXJkfj1UcHBUZXJtaW5hbC5PbkZ1bHRvbkdpbW1pY2tDb21tb24gb3Igbm90IHN1cHBvcnRlZCgpIHRoZW4gcmV0dXJuIGVuZAogICAgLS0gUmVzZXJ2ZSBmaXJzdC4gUmV0cnlpbmcgYWZ0ZXIgYSBMdWEgZmFpbHVyZSBjb3VsZCBkdXBsaWNhdGUgYSByZXdhcmQuCiAgICBzdC5wZW5kaW5nW2tdPW5pbAogICAgc3QuY2xhaW1lZFtrXT0icGVlciIKICAgIGxvY2FsIHBlZXI9RHluYW1pdGUuSXNIb3N0KCkgYW5kIDEgb3IgMAogICAgbG9jYWwgb2s9cGNhbGwobmF0aXZlLGlkLGxvYyxwYXRoLHY9PSJFIiBhbmQgRUFTVCBvciBXRVNULG5pbCxwZWVyKQogICAgaWYgbm90IG9rIHRoZW4gRHluYW1pdGUuTG9nKCJkdW86IG1nIHRlcm1pbmFsIGVycm9yICIuLmspIHJldHVybiBlbmQKICAgIHN0LmhpZGVba109aWQKICAgIER5bmFtaXRlLkxvZygiZHVvOiBtZyBwZWVyIHJlcXVlc3QgIi4uaykKICBlbmQKICBsb2NhbCBmdW5jdGlvbiB1cGRhdGUobm93KQogICAgbG9jYWwgcGljaz1lLmR1b0RlcGxveW1lbnQKICAgIGlmIG5vdCBwaWNrIG9yIG5vdCBUcHBNYWluLklzQ29vcCh2YXJzLm1pc3Npb25Db2RlKSBvciBlLkR5bmFtaXRlUGFyc2VTZWxlY3QocGljayl+PXZhcnMubWlzc2lvbkNvZGUgdGhlbiByZXR1cm4gZW5kCiAgICBpZiBtdmFycy5taXNfaXNSZXNlcnZlTWlzc2lvbkNsZWFyIG9yIG12YXJzLm1pc19pc0Fib3J0aW5nIG9yIG12YXJzLm1pc19pc1Jlc2VydmVHYW1lT3ZlciBvcgogICAgICAgIHN2YXJzLm1pc19pc0RlZmluaXRlR2FtZU92ZXIgb3Igc3ZhcnMubWlzX2lzRGVmaW5pdGVNaXNzaW9uQ2xlYXIgb3IgbXZhcnMubWlzX21pc3Npb25TdGF0ZUlzTm90SW5HYW1lIHRoZW4gcmV0dXJuIGVuZAogICAgaWYgbm90IER5bmFtaXRlLkhhc0xvYmJ5UGFydG5lcigpIG9yIER5bmFtaXRlLkdldE1lbWJlckNvdW50KCl+PTIgdGhlbiByZXR1cm4gZW5kCiAgICBsb2NhbCBzdD1tdmFycy5kdW9HdW5zCiAgICBpZiBub3Qgc3Qgb3Igc3QucGlja349cGljayB0aGVuCiAgICAgIGlmIG5vdCBlbnN1cmVHdWFyZCgpIHRoZW4KICAgICAgICBpZiBub3QgbXZhcnMuZHVvR3VuV2FybmluZyB0aGVuCiAgICAgICAgICBtdmFycy5kdW9HdW5XYXJuaW5nPXRydWUKICAgICAgICAgIER5bmFtaXRlLkxvZygiZHVvOiBtZyB1bnN1cHBvcnRlZCBsb2NhbCBmdW5jdGlvbnMsIG5vIGNoYW5nZXMiKQogICAgICAgIGVuZAogICAgICAgIHJldHVybgogICAgICBlbmQKICAgICAgc3Q9e2NvZGU9dmFycy5taXNzaW9uQ29kZSxwaWNrPXBpY2ssdGFnPXBpY2suLiJ8IixjbGFpbWVkPXt9LHNlZW49e30scGVuZGluZz17fSxoaWRlPXt9LHNlbnQ9e30sbGlzdD17fSxzZW5kQXQ9MCx0b3RhbD0wfQogICAgICBtdmFycy5kdW9HdW5zPXN0CiAgICAgIER5bmFtaXRlLkxvZygiZHVvOiBtZyBhY3RpdmUiKQogICAgZW5kCiAgICBpZiBub3QgZS5DaGVja01pc3Npb25TdGF0ZShmYWxzZSxmYWxzZSxmYWxzZSxmYWxzZSkgdGhlbiByZXR1cm4gZW5kCiAgICBwdWJsaXNoKHN0LG5vdykKICAgIGxvY2FsIG1zZz1EeW5hbWl0ZS5HZXRQYXJ0bmVyTWVtYmVyRGF0YShjaGFubmVsKQogICAgcmVjZWl2ZShzdCxtc2cpCiAgICBmb3Igayx2IGluIHBhaXJzKHN0LnBlbmRpbmcpIGRvIHRyeU1pcnJvcihzdCxrLHYpIGVuZAogICAgZm9yIGssb2xkIGluIHBhaXJzKHN0LmhpZGUpIGRvCiAgICAgIGxvY2FsIGxvYWRlZCxpZD1UcHBHaW1taWNrLkdldEdhbWVPYmplY3RJZChrKQogICAgICBpZiBub3QgbG9hZGVkIHRoZW4gc3QuaGlkZVtrXT1mYWxzZQogICAgICBlbHNlaWYgaWQgYW5kIGlkfj1HYW1lT2JqZWN0Lk5VTExfSUQgYW5kIFRwcC5Jc01hY2hpbmVHdW4oaWQpIGFuZCAob2xkPT1mYWxzZSBvciB0eXBlKG9sZCk9PSJudW1iZXIiIG9yIG9sZC5pZH49aWQpIHRoZW4KICAgICAgICBzdC5oaWRlW2tdPXtpZD1pZH0KICAgICAgICBsb2NhbCBvaz1wY2FsbChUcHBHaW1taWNrLkhpZGUsaykKICAgICAgICBEeW5hbWl0ZS5Mb2coKG9rIGFuZCAiZHVvOiBtZyBoaWRlIHJlcXVlc3QgIiBvciAiZHVvOiBtZyBoaWRlIGVycm9yICIpLi5rKQogICAgICBlbmQKICAgIGVuZAogIGVuZAogIGZ1bmN0aW9uIGUuRHVvR3VuVGljayhub3cpCiAgICBpZiBub3c8KG12YXJzLmR1b0d1bk5leHQgb3IgMCkgdGhlbiByZXR1cm4gZW5kCiAgICBtdmFycy5kdW9HdW5OZXh0PW5vdyswLjM1CiAgICBsb2NhbCBvayxlcnI9cGNhbGwodXBkYXRlLG5vdykKICAgIGlmIG5vdCBvayBhbmQgbm90IG12YXJzLmR1b0d1bldhcm5pbmcgdGhlbgogICAgICBtdmFycy5kdW9HdW5XYXJuaW5nPXRydWUKICAgICAgRHluYW1pdGUuTG9nKCJkdW86IG1nIHdhcm5pbmcgIi4udG9zdHJpbmcoZXJyKSkKICAgIGVuZAogIGVuZAplbmQKZnVuY3Rpb24gZS5EdW9TZXNzaW9uTm90aWNlKG1lc3NhZ2UpCiAgaWYgVHBwTWFpbi5Jc0Nvb3AodmFycy5taXNzaW9uQ29kZSkgYW5kIG5vdCBtdmFycy5taXNfaXNBYm9ydGluZyBhbmQgbm90IG12YXJzLm1pc19pc1Jlc2VydmVHYW1lT3ZlcgogICAgICBhbmQgbm90IHN2YXJzLm1pc19pc0RlZmluaXRlR2FtZU92ZXIgYW5kIChtdmFycy5kdW9DbG9zaW5nIG9yCiAgICAgICAgKHN2YXJzLm1pc19pc0RlZmluaXRlTWlzc2lvbkNsZWFyIGFuZCBtdmFycy5taXNfaXNSZXNlcnZlTWlzc2lvbkNsZWFyKSkgdGhlbgogICAgaWYgbm90IG12YXJzLmR1b0VuZE5vdGljZSB0aGVuCiAgICAgIG12YXJzLmR1b0VuZE5vdGljZT10cnVlCiAgICAgIFRwcFVpQ29tbWFuZC5Bbm5vdW5jZUxvZ1ZpZXcoIk1pc3Npb24gY29tcGxldGUuIENvLW9wIHNlc3Npb24gZW5kZWQuIikKICAgIGVuZAogICAgcmV0dXJuCiAgZW5kCiAgVHBwVWlDb21tYW5kLkFubm91bmNlTG9nVmlldyhtZXNzYWdlKQplbmQK"
+      },
+      {
+        "Offset": 129119,
+        "Delete": 0,
+        "Add": "CWUuRHVvR3VuVGljayhub3cpCg=="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/script/lib/TppMain.lua",
+    "Pack": "",
+    "Old": "8ffdca234cf3c4211d7d51d52c76a48774b6a2ed5eb765556bef40cfb2c89d3e",
+    "New": "6bcf284eb8e9690fb1e2719f9acb3dd1a92d0d57fd2fe0daa64903aeb0bd8e8e",
+    "Edits": [
+      {
+        "Offset": 4729,
+        "Delete": 0,
+        "Add": "CW12YXJzLmR1b0Nsb3NpbmcsIG12YXJzLmR1b0VuZE5vdGljZSA9IG5pbCwgbmlsCgltdmFycy5kdW9HdW5zLCBtdmFycy5kdW9HdW5XYXJuaW5nLCBtdmFycy5kdW9HdW5OZXh0ID0gbmlsLCBuaWwsIG5pbAoJcGNhbGwoRHluYW1pdGUuU2V0TG9iYnlNZW1iZXJEYXRhLCAiZHVvX21nMSIsICIiKQo="
+      },
+      {
+        "Offset": 30022,
+        "Delete": 61,
+        "Add": "CWlmIGNoZWNrRnVsdG9uIHRoZW4KCQlwY2FsbChkdW9GdWx0b25TZWVuLCBhLCBwLCBwZW5kaW5nKQoJCXBjYWxsKFRwcE1pc3Npb24uRHVvR3VuRXZlbnQsIGEsIHBlbmRpbmcpCgllbmQK"
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10020/s10020_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10020/s10020_area.fpkd",
+    "Old": "bc039581b006fbc8406660700da6f9f9031f0fe17c8340c585878d855e61dc0e",
+    "New": "d7985e7813816eec65c893d76ccbb6bad5ebc7aa61e02a4f8b9f90bf24a44d4f",
+    "Edits": [
+      {
+        "Offset": 19616,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 19762,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10033/s10033_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10033/s10033_area.fpkd",
+    "Old": "159e1381db6e3ac738e4de9daa93a294e74612a26c93b342560d4a7cfccbe143",
+    "New": "bd1445c4b66ca28b00921a72436c8e589d4806f7382b751c0cd6971f9b190ef2",
+    "Edits": [
+      {
+        "Offset": 27398,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 27544,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10036/s10036_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10036/s10036_area.fpkd",
+    "Old": "f28a4999b09676260df668452543271f390700492e800c66bb8b3c2f45eef85d",
+    "New": "c0fa6f962e8580043488ccf135dffedfc3d32e74122a4fb9a2cb1c43d080eab3",
+    "Edits": [
+      {
+        "Offset": 13846,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 13992,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10040/s10040_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10040/s10040_area.fpkd",
+    "Old": "169fa9e02737a5f0a2eb6be30e3512d457f9163fbbb768d24ba6cfc7842e4fb7",
+    "New": "8ad2cab2924c0e79f7428ef2db33ea2e77efeea2ccea23a46105e6bc7cf2df29",
+    "Edits": [
+      {
+        "Offset": 17423,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 17569,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10041/s10041_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10041/s10041_area.fpkd",
+    "Old": "ff1fe89ebb9a40cfde0c029c7f4aa9b1bc18538e3a55276422376df3c1614d6c",
+    "New": "29270d6b4f77f6cedae6fb1437c208ac59a5eaed406a8d8d89364527b911fb46",
+    "Edits": [
+      {
+        "Offset": 40583,
+        "Delete": 66,
+        "Add": "CQkJCQkJVHBwTWlzc2lvbi5EdW9TZXNzaW9uTm90aWNlKCJDbGllbnQgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      },
+      {
+        "Offset": 40735,
+        "Delete": 64,
+        "Add": "CQkJCQkJVHBwTWlzc2lvbi5EdW9TZXNzaW9uTm90aWNlKCJIb3N0IFBsYXllciBEaXNjb25uZWN0ZWQhIikK"
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10043/s10043_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10043/s10043_area.fpkd",
+    "Old": "4da339f55ac279bb006553a47f74da1b7e3995595f8d2dc0e15866995da36edd",
+    "New": "0f4e34357ab9e3a4c9093cdcd7dea82b344630d2bdb6cfb12ae898197a5da00b",
+    "Edits": [
+      {
+        "Offset": 29279,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 29425,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10044/s10044_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10044/s10044_area.fpkd",
+    "Old": "0695a2b974db90fedf5c6482df94dfca7c438a6d499943d43381172da96d8092",
+    "New": "219d0e6f8bbfb8416c87d27814c0db02de025b7241799993f3c9c72592a89fb9",
+    "Edits": [
+      {
+        "Offset": 22051,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 22197,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10045/s10045_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10045/s10045_area.fpkd",
+    "Old": "f858674c0f3fa1e646cf0c23619df94a4442048651759993a8b696a280b78798",
+    "New": "434b06cd50259e0891accf92bcbe611ad03c4cdde3c23c0d9fcee9182a5f1cf6",
+    "Edits": [
+      {
+        "Offset": 32706,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 32852,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10050/s10050_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10050/s10050_area.fpkd",
+    "Old": "63723d4c74d353288eb0838b820b2967fe12a4a802f0123417fd6270b5af3d95",
+    "New": "b8436626ad38a51ee334fd2cf887dea6517ae9e3be21aba10840f8ef5f5f5ba6",
+    "Edits": [
+      {
+        "Offset": 27548,
+        "Delete": 66,
+        "Add": "CQkJCQkJVHBwTWlzc2lvbi5EdW9TZXNzaW9uTm90aWNlKCJDbGllbnQgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      },
+      {
+        "Offset": 27700,
+        "Delete": 64,
+        "Add": "CQkJCQkJVHBwTWlzc2lvbi5EdW9TZXNzaW9uTm90aWNlKCJIb3N0IFBsYXllciBEaXNjb25uZWN0ZWQhIikK"
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10052/s10052_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10052/s10052_area.fpkd",
+    "Old": "d251562fb83272aa094c5ea079bfaff979ec36404a5b827f6437dc0aafc529c8",
+    "New": "7f6be9a131752c6dc1c62eaaf3dc98ea451a4686ddac5d4e5150f9ef28f927cd",
+    "Edits": [
+      {
+        "Offset": 31450,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 31596,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10054/s10054_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10054/s10054_area.fpkd",
+    "Old": "f528b89503ea9ba63191179012cb73b1df88616c5c8455e91d3e37695d1242f4",
+    "New": "f5ff9d54ffc7cac0d4269f8790dd4fec2cd9b050932d953e7e98a17098d396d5",
+    "Edits": [
+      {
+        "Offset": 85544,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 85690,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10070/s10070_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10070/s10070_area01.fpkd",
+    "Old": "4e13c636dce34451a952dfcce75b6d2589353ee43558f2dae0470f28134cf12c",
+    "New": "e217b8877388afc3365f237b2e8f75ef69d310252c35f0399cda913f6a84693e",
+    "Edits": [
+      {
+        "Offset": 31040,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 31186,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10070/s10070_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10070/s10070_area02.fpkd",
+    "Old": "4e13c636dce34451a952dfcce75b6d2589353ee43558f2dae0470f28134cf12c",
+    "New": "e217b8877388afc3365f237b2e8f75ef69d310252c35f0399cda913f6a84693e",
+    "Edits": [
+      {
+        "Offset": 31040,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 31186,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10070/s10070_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10070/s10070_area03.fpkd",
+    "Old": "4e13c636dce34451a952dfcce75b6d2589353ee43558f2dae0470f28134cf12c",
+    "New": "e217b8877388afc3365f237b2e8f75ef69d310252c35f0399cda913f6a84693e",
+    "Edits": [
+      {
+        "Offset": 31040,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 31186,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10070/s10070_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10070/s10070_area04.fpkd",
+    "Old": "4e13c636dce34451a952dfcce75b6d2589353ee43558f2dae0470f28134cf12c",
+    "New": "e217b8877388afc3365f237b2e8f75ef69d310252c35f0399cda913f6a84693e",
+    "Edits": [
+      {
+        "Offset": 31040,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 31186,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10080/s10080_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10080/s10080_area.fpkd",
+    "Old": "fc5707a1b1f905817138c280c0374c1a84262a37808cc1516f08b794703b62ad",
+    "New": "8367e70d4fe2a6d8415fbf9f075d9f353d6a8fc514aba25248ed05b41fccf73a",
+    "Edits": [
+      {
+        "Offset": 28744,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 28890,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10081/s10081_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10081/s10081_area.fpkd",
+    "Old": "b326d1ef16f4e0877003431a533641e241cf9f6c08f0a00780a7a4ded718502a",
+    "New": "f498f8b6e7b403b1ae08e7d5563b20c7d4091e58a7af031a351314d8d8b6f867",
+    "Edits": [
+      {
+        "Offset": 18964,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 19110,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10082/s10082_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10082/s10082_area.fpkd",
+    "Old": "a5bcccd73a30c80215fd8ed4222db1af67bf6bc272b64992c400af3a8064de98",
+    "New": "35152fefbcae5d1272715b7aa9099f98915d326cc583f93fba73ef2195672afb",
+    "Edits": [
+      {
+        "Offset": 19717,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 19863,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10085/s10085_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10085/s10085_area.fpkd",
+    "Old": "7657118228ce51fd538ed639ce4bdf0338e85e06c5593c259eb4dce23ba3af1c",
+    "New": "21aa4ca7bf791c814cf160a36406169c693ca9559de8c9edf87698a112c62135",
+    "Edits": [
+      {
+        "Offset": 21427,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 21573,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10086/s10086_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10086/s10086_area.fpkd",
+    "Old": "27483b2cb8eeec1593f22317a60f80c83e6d5ab014d1ab8e03b735e7d8c89b71",
+    "New": "6ada287841413ff475f81981a2b75864b522833a341bf2b6a378ebc67fcc396e",
+    "Edits": [
+      {
+        "Offset": 60810,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 60956,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10090/s10090_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10090/s10090_area.fpkd",
+    "Old": "a0a396f8e362d7cc6e09469ef7225c77de01756c6cf8e03b8865ee7a962003ec",
+    "New": "2d374d6af27f5548be28ea886be8c3467d3ffa4610c51a43305d798bf87071c5",
+    "Edits": [
+      {
+        "Offset": 127402,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 127548,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10091/s10091_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10091/s10091_area.fpkd",
+    "Old": "4db8974f6008ad2cc090e821709568e7a6363f787a2caa1340d11ef806200665",
+    "New": "8a09d5eee9515590614fef9aec61d689248c1ebc8ce3a07f268102a500b66ab9",
+    "Edits": [
+      {
+        "Offset": 40774,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 40920,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10093/s10093_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10093/s10093_area.fpkd",
+    "Old": "dc10303afc51f56c73c1ca220e7e1e997dd81956c3126bc082eb93c10cfbdc3b",
+    "New": "6fe3922ad6878f097da93fe6614d4b7fdcc5e9060112bc60f69667676380c0bb",
+    "Edits": [
+      {
+        "Offset": 24271,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 24417,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10100/s10100_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10100/s10100_area.fpkd",
+    "Old": "b612d6723951a1244985d16ee0ce4d1c8a55f6def360716cd48b93f4fd78b405",
+    "New": "8a819400bc0cc2c982dfb0a7c3c9c0bca155309e7f7d40c992be8000d6f6c261",
+    "Edits": [
+      {
+        "Offset": 210465,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 210611,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10110/s10110_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10110/s10110_area.fpkd",
+    "Old": "82cadfe60a441701eb00e6e4fcd80070500162d8756913533af521a2f5458992",
+    "New": "4c466ed41dd055dce4c56af94b1004a617353433c566044cfed92fc794457d6e",
+    "Edits": [
+      {
+        "Offset": 35613,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 35759,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10120/s10120_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10120/s10120_area.fpkd",
+    "Old": "8341eee192fc87e263a636684af350020eb69ef9e8617561f775d88e20925618",
+    "New": "c442dc7164a846c57286da17b20bb1b6188210afc95fa46ecdfbf499e03dc73b",
+    "Edits": [
+      {
+        "Offset": 23105,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 23251,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10121/s10121_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10121/s10121_area.fpkd",
+    "Old": "0b74ded79d1066b11cee3b918b44a78b539d9584bcbd5895c2535043d6714ded",
+    "New": "ce6fd4fed9a68396f2877bb200ad9753d17627ebb6a2506196c48fbdebcbda52",
+    "Edits": [
+      {
+        "Offset": 43082,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 43228,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10130/s10130_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10130/s10130_area.fpkd",
+    "Old": "869dc2c6070cf5d14807cfa43aa38f7df3d42ceb3b6c61fd9ac59c667d9e9942",
+    "New": "c2a390a0b3ec9bcabd4c89e8c90685df5918a0d72d55d7006e54e84fc5c37119",
+    "Edits": [
+      {
+        "Offset": 45282,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 45428,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10140/s10140_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10140/s10140_area.fpkd",
+    "Old": "8071473cf421446a9b02a4aab30b155d5a6cee325cd56429057a96693186cadb",
+    "New": "3613f0c860ed394f8d8c39816ddee8e7d290bbcbd9ca2ae3c523a5ac611b0e64",
+    "Edits": [
+      {
+        "Offset": 10521,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 10667,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10150/s10150_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10150/s10150_area01.fpkd",
+    "Old": "e11616780a7026709f5a6ad7b6bc77d292645c58eb94fa25f23ba442c28879d3",
+    "New": "41c524f6d8faf7a36a93db8f7d00a23efbf9470216d6554f80995666f441f9c2",
+    "Edits": [
+      {
+        "Offset": 12698,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 12844,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10150/s10150_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10150/s10150_area02.fpkd",
+    "Old": "e11616780a7026709f5a6ad7b6bc77d292645c58eb94fa25f23ba442c28879d3",
+    "New": "41c524f6d8faf7a36a93db8f7d00a23efbf9470216d6554f80995666f441f9c2",
+    "Edits": [
+      {
+        "Offset": 12698,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 12844,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10150/s10150_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10150/s10150_area03.fpkd",
+    "Old": "e11616780a7026709f5a6ad7b6bc77d292645c58eb94fa25f23ba442c28879d3",
+    "New": "41c524f6d8faf7a36a93db8f7d00a23efbf9470216d6554f80995666f441f9c2",
+    "Edits": [
+      {
+        "Offset": 12698,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 12844,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10151/s10151_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10151/s10151_area01.fpkd",
+    "Old": "1ca5499e6e222d5664aa2b241a486b88ed346c1b0217e7a1a8bff4b95cccd838",
+    "New": "ba3a14b911d8af2fd00dee2002999bfaf240c8487e4d28a913f78798c8325616",
+    "Edits": [
+      {
+        "Offset": 13332,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 13478,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10151/s10151_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10151/s10151_area02.fpkd",
+    "Old": "1ca5499e6e222d5664aa2b241a486b88ed346c1b0217e7a1a8bff4b95cccd838",
+    "New": "ba3a14b911d8af2fd00dee2002999bfaf240c8487e4d28a913f78798c8325616",
+    "Edits": [
+      {
+        "Offset": 13332,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 13478,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10156/s10156_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10156/s10156_area.fpkd",
+    "Old": "00f4f1fe4915782fd8ac8b35cd3600d54742b1fbccf2538f5d1cac8f901dbc93",
+    "New": "3fc67748695db6f10987d399a937c7d6c7f00f769f88413dd261499e4db96708",
+    "Edits": [
+      {
+        "Offset": 21281,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 21427,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10171/s10171_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10171/s10171_area.fpkd",
+    "Old": "e1a84ab161d0e79fb136ea1ffd408a46b9ff73503028c1276ae784d8439232f2",
+    "New": "964a334c668951ba7bb99d2cd3fc1acd121a5fbf720568930dd1b5485b8f2eb2",
+    "Edits": [
+      {
+        "Offset": 17502,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 17648,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10195/s10195_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10195/s10195_area.fpkd",
+    "Old": "87251cd41975273463135c8024b3304a2c470a4df3e7b50836c4db8870e58007",
+    "New": "512a589c42caba5f80097d8a1d9b86b81921f63fd6398f327691bd9ad8574ac9",
+    "Edits": [
+      {
+        "Offset": 17932,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 18078,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10200/s10200_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10200/s10200_area.fpkd",
+    "Old": "a2989cf311d82921374cffc397b69f4cd1ee21b5d1d8c3f39b8235e5aebff50f",
+    "New": "a15a5f28502efd627fab3945616dfe092c39b9a4854cd1d9f96798bc1d69fd2d",
+    "Edits": [
+      {
+        "Offset": 35674,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 35820,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10211/s10211_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10211/s10211_area.fpkd",
+    "Old": "59e10e0316587ee2c32e0dafbb1736b3b0ef03ce93fbfac1720765eb4006a6ad",
+    "New": "e3b5f71065d82de4a2ef6ab8cd84b4897d8b9f2e924f1163b6572cb695c5f999",
+    "Edits": [
+      {
+        "Offset": 53902,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 54048,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10240/s10240_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10240/s10240_area.fpkd",
+    "Old": "7bc7c99e68428a6bf3628ce9379fa3854bc38d7adeeecd36095db3f99f152a12",
+    "New": "8fcbba72fea96c1346af491cdd1b8815fd0ea4676d14fa6353ad9888e9f65ac6",
+    "Edits": [
+      {
+        "Offset": 30201,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 30347,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  },
+  {
+    "Path": "/Assets/tpp/level/mission2/story/s10260/s10260_sequence.lua",
+    "Pack": "/Assets/tpp/pack/mission2/story/s10260/s10260_area.fpkd",
+    "Old": "6aaa1adf56078afc173bf4601b3bb49009545ee415fd7d44317bbdfebb9adb68",
+    "New": "7a46505c803937502a86112741d7df12eb3fc3af21441e5a31637592dabe015c",
+    "Edits": [
+      {
+        "Offset": 46748,
+        "Delete": 65,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkNsaWVudCBQbGF5ZXIgRGlzY29ubmVjdGVkISIpCg=="
+      },
+      {
+        "Offset": 46894,
+        "Delete": 63,
+        "Add": "CQkJCQlUcHBNaXNzaW9uLkR1b1Nlc3Npb25Ob3RpY2UoIkhvc3QgUGxheWVyIERpc2Nvbm5lY3RlZCEiKQo="
+      }
+    ]
+  }
+]
